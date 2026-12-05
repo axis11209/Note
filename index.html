@@ -558,10 +558,51 @@ body.app-locked header.top,body.app-locked main,body.app-locked .fab{display:non
 /* ===== Timer ===== */
 .timer-display{font-family:"Cairo";font-size:64px;font-weight:900;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;margin:6px 0 2px}
 .timer-phase{text-align:center;font-size:16px;font-weight:800;color:var(--ink2)}
-.timer-ring-wrap{position:relative;width:230px;height:230px;margin:10px auto}
-.timer-ring-wrap svg{transform:rotate(-90deg)}
-.timer-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.timer-ring-center .timer-display{font-size:44px;margin:0}
+/* ===== Flip clock (split-flap, like the reference) ===== */
+.flip-stage{--fcw:clamp(56px,18.5vw,104px);background:#08080a;border-radius:20px;padding:12px 14px 16px;margin:12px 0 4px;color:#f2f2f2;position:relative}
+.flip-top{display:flex;align-items:center;gap:6px;min-height:42px}
+.flip-phase{flex:1;text-align:center;color:#d7d7dc;font-size:16px;font-weight:800;margin:0}
+.flip-icon-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#f2f2f2;display:grid;place-items:center;cursor:pointer;padding:0}
+.flip-icon-btn:active{background:rgba(255,255,255,.12)}
+.flip-icon-btn svg{width:23px;height:23px}
+.flip-clock{display:flex;justify-content:center;align-items:center;gap:calc(var(--fcw) * .09);padding:14px 0 10px}
+.flip-card{position:relative;width:var(--fcw);aspect-ratio:.78;perspective:calc(var(--fcw) * 4);flex:0 0 auto}
+.fc-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#26262c}
+.fc-top{top:0;border-radius:calc(var(--fcw) * .13) calc(var(--fcw) * .13) 0 0;background:#28282e}
+.fc-bot{bottom:0;border-radius:0 0 calc(var(--fcw) * .13) calc(var(--fcw) * .13);background:#1d1d22}
+.fc-half .fc-num{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;font-family:"Cairo",sans-serif;font-weight:900;font-size:calc(var(--fcw) * .98);line-height:1;color:#ededf1;font-variant-numeric:tabular-nums}
+.fc-top .fc-num{top:0}
+.fc-bot .fc-num{top:-100%}
+.fc-flap{display:none;z-index:3}
+.fc-flap-top{top:0;border-radius:calc(var(--fcw) * .13) calc(var(--fcw) * .13) 0 0;background:#28282e;transform-origin:center bottom;backface-visibility:hidden}
+.fc-flap-bot{bottom:0;border-radius:0 0 calc(var(--fcw) * .13) calc(var(--fcw) * .13);background:#1d1d22;transform-origin:center top;transform:rotateX(90deg);z-index:4}
+.fc-flap-top .fc-num{top:0}
+.fc-flap-bot .fc-num{top:-100%}
+.fc-flap-top.anim{animation:fcTop .27s ease-in forwards}
+.fc-flap-bot.anim{animation:fcBot .27s ease-out .27s forwards}
+@keyframes fcTop{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes fcBot{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.flip-card::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.65);z-index:5;pointer-events:none}
+.flip-stage .session-dots{margin:6px 0 2px}
+.flip-stage .session-dots i{background:#3a3a41}
+.flip-play{display:none;margin:16px auto 4px;width:118px;height:62px;border:0;border-radius:999px;background:#26262e;color:#fff;cursor:pointer;place-items:center}
+.flip-play svg{width:30px;height:30px}
+.flip-play:active{background:#33333c}
+/* Fullscreen: fills the whole screen, portrait = 2x2 grid like the reference, landscape = one row */
+.flip-stage:fullscreen,.flip-stage.fs-fallback{--fcw:min(40vw,29vh);background:#000;border-radius:0;margin:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.flip-stage.fs-fallback{position:fixed;inset:0;z-index:600;height:100dvh}
+body.fs-lock{overflow:hidden}
+.flip-stage:fullscreen .flip-clock,.flip-stage.fs-fallback .flip-clock{flex:1;display:grid;grid-template-columns:repeat(2,var(--fcw));grid-auto-rows:min-content;justify-content:center;align-content:center;gap:calc(var(--fcw) * .1)}
+.flip-stage:fullscreen .flip-play,.flip-stage.fs-fallback .flip-play{display:grid}
+.flip-stage:fullscreen .fs-only,.flip-stage.fs-fallback .fs-only{visibility:visible;pointer-events:auto}
+.flip-stage .fs-only{visibility:hidden;pointer-events:none}
+@media (orientation:landscape){
+  .flip-stage:fullscreen,.flip-stage.fs-fallback{--fcw:min(19.5vw,44vh)}
+  .flip-stage:fullscreen .flip-clock,.flip-stage.fs-fallback .flip-clock{display:flex;flex-direction:row}
+}
+@media (prefers-reduced-motion: reduce){
+  .fc-flap{display:none !important}
+}
 .session-dots{display:flex;gap:7px;justify-content:center;margin:8px 0 2px}
 .session-dots i{width:11px;height:11px;border-radius:50%;background:var(--line2);display:block}
 .session-dots i.done{background:var(--accent)}
@@ -1079,17 +1120,22 @@ body.app-locked .bottom-nav,body.focus-on .bottom-nav{display:none !important}
       <label>المهمة اللي هتركز عليها</label>
       <select id="pomoTaskSel" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15.5px;background:var(--surface2);color:var(--ink);min-height:48px"></select>
     </div>
-    <div class="timer-ring-wrap">
-      <svg width="230" height="230" viewBox="0 0 230 230">
-        <circle cx="115" cy="115" r="102" fill="none" stroke="var(--line)" stroke-width="11"/>
-        <circle id="pomoRing" cx="115" cy="115" r="102" fill="none" stroke="var(--yellow)" stroke-width="11" stroke-linecap="round" stroke-dasharray="641" stroke-dashoffset="0"/>
-      </svg>
-      <div class="timer-ring-center">
-        <div class="timer-display" id="pomoTime">25:00</div>
-        <div class="timer-phase" id="pomoPhase">جاهز للتركيز</div>
+    <div class="flip-stage" id="flipStage">
+      <div class="flip-top">
+        <button class="flip-icon-btn fs-only" id="flipClose" aria-label="إغلاق ملء الشاشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="timer-phase flip-phase" id="pomoPhase">جاهز للتركيز</div>
+        <button class="flip-icon-btn" id="flipFsBtn" aria-label="ملء الشاشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg>
+        </button>
       </div>
+      <div class="flip-clock" id="flipClock" dir="ltr" role="timer" aria-label="الوقت المتبقي"></div>
+      <div class="session-dots" id="pomoDots"></div>
+      <button class="flip-play" id="flipPlay" aria-label="تشغيل المؤقت">
+        <svg id="flipPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
     </div>
-    <div class="session-dots" id="pomoDots"></div>
     <div class="timer-controls">
       <button class="btn primary" id="pomoStart" style="min-width:130px">ابدأ التركيز</button>
       <button class="btn hidden" id="pomoPause">إيقاف مؤقت</button>
@@ -6484,15 +6530,67 @@ function pomoPhaseLabel(){
   if(TM.phase === "long") return "راحة طويلة";
   return "جاهز للتركيز";
 }
+/* ===== Flip clock (split-flap digits) ===== */
+function makeFlipCard(){
+  var c = document.createElement("div");
+  c.className = "flip-card";
+  c.innerHTML = '<div class="fc-half fc-top"><span class="fc-num"></span></div>'
+    + '<div class="fc-half fc-bot"><span class="fc-num"></span></div>'
+    + '<div class="fc-half fc-flap fc-flap-top"><span class="fc-num"></span></div>'
+    + '<div class="fc-half fc-flap fc-flap-bot"><span class="fc-num"></span></div>';
+  c.setAttribute("data-v", "");
+  return c;
+}
+function flipFinalize(card){
+  var v = card.getAttribute("data-v");
+  card.querySelector(".fc-bot .fc-num").textContent = v;
+  card.querySelector(".fc-flap-top").style.display = "none";
+  card.querySelector(".fc-flap-bot").style.display = "none";
+  card._anim = false;
+}
+function setFlipCard(card, val){
+  var cur = card.getAttribute("data-v");
+  if(cur === val) return;
+  if(card._anim) flipFinalize(card);
+  card.setAttribute("data-v", val);
+  var topN = card.querySelector(".fc-top .fc-num");
+  var botN = card.querySelector(".fc-bot .fc-num");
+  if(cur === "" || cur === null){ topN.textContent = val; botN.textContent = val; return; }
+  var ft = card.querySelector(".fc-flap-top"), fb = card.querySelector(".fc-flap-bot");
+  ft.querySelector(".fc-num").textContent = cur;
+  fb.querySelector(".fc-num").textContent = val;
+  topN.textContent = val;
+  ft.style.display = "block"; fb.style.display = "block";
+  ft.classList.remove("anim"); fb.classList.remove("anim");
+  void card.offsetWidth;
+  card._anim = true;
+  ft.classList.add("anim"); fb.classList.add("anim");
+  clearTimeout(card._t);
+  card._t = setTimeout(function(){ flipFinalize(card); }, 640);
+}
+function flipSet(ms){
+  var clock = document.getElementById("flipClock");
+  if(!clock) return;
+  var s = Math.max(0, Math.ceil(ms / 1000));
+  var m = Math.floor(s / 60), r = s % 60;
+  var str = (m < 10 ? "0" : "") + m + (r < 10 ? "0" : "") + r;
+  while(clock.children.length < str.length) clock.appendChild(makeFlipCard());
+  while(clock.children.length > str.length) clock.removeChild(clock.lastChild);
+  for(var i = 0; i < str.length; i++) setFlipCard(clock.children[i], str.charAt(i));
+}
+function flipPlaySync(){
+  var icon = document.getElementById("flipPlayIcon");
+  if(!icon) return;
+  icon.innerHTML = TM.running ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M8 5.5v13l11-6.5z"/>';
+  var btn = document.getElementById("flipPlay");
+  if(btn) btn.setAttribute("aria-label", TM.running ? "إيقاف المؤقت مؤقتًا" : "تشغيل المؤقت");
+}
 function pomoDisplay(){
   var total = TM.phase === "idle" ? pomoDuration("focus") : TM.phaseDur;
   var remain = TM.phase === "idle" ? total : TM.remain;
-  document.getElementById("pomoTime").textContent = fmtClock(remain);
+  flipSet(remain);
+  flipPlaySync();
   document.getElementById("pomoPhase").textContent = TM.running ? pomoPhaseLabel() : (TM.phase === "idle" ? "جاهز للتركيز" : (pomoPhaseLabel() + " — واقفة"));
-  var frac = total > 0 ? Math.max(0, Math.min(1, remain / total)) : 0;
-  var ring = document.getElementById("pomoRing");
-  ring.style.strokeDashoffset = String(Math.round(641 * (1 - frac)));
-  ring.style.stroke = TM.phase === "focus" || TM.phase === "idle" ? "var(--yellow)" : "var(--accent)";
   var p = pomoSettings(), dots = "";
   for(var i = 0; i < (p.longEvery || 4); i++){
     var cls = i < (TM.cycleDone % (p.longEvery || 4)) ? "done" : (i === (TM.cycleDone % (p.longEvery || 4)) && TM.phase === "focus" ? "cur" : "");
@@ -6732,6 +6830,31 @@ document.getElementById("pomoStart").addEventListener("click", function(){ reque
 document.getElementById("pomoPause").addEventListener("click", pomoPause);
 document.getElementById("pomoReset").addEventListener("click", pomoResetAll);
 document.getElementById("pomoSkip").addEventListener("click", pomoSkip);
+/* Flip clock fullscreen — works in portrait and landscape; falls back to a fixed full-screen overlay where the Fullscreen API is unavailable (e.g. in-app WebView) */
+var flipStageEl = document.getElementById("flipStage");
+function flipInFs(){ return document.fullscreenElement === flipStageEl || flipStageEl.classList.contains("fs-fallback"); }
+function flipEnterFs(){
+  var done = false;
+  if(flipStageEl.requestFullscreen){
+    try{
+      var p = flipStageEl.requestFullscreen();
+      if(p && p.catch) p.catch(function(){ flipStageEl.classList.add("fs-fallback"); document.body.classList.add("fs-lock"); });
+      done = true;
+    }catch(e){}
+  }
+  if(!done){ flipStageEl.classList.add("fs-fallback"); document.body.classList.add("fs-lock"); }
+}
+function flipExitFs(){
+  if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
+  flipStageEl.classList.remove("fs-fallback");
+  document.body.classList.remove("fs-lock");
+}
+document.getElementById("flipFsBtn").addEventListener("click", function(){ if(flipInFs()) flipExitFs(); else flipEnterFs(); });
+document.getElementById("flipClose").addEventListener("click", flipExitFs);
+document.getElementById("flipPlay").addEventListener("click", function(){
+  if(TM.running) pomoPause();
+  else { requestNotifPermission(); pomoStart(); }
+});
 [["pomoFocusMin","focus"],["pomoShortMin","short"],["pomoLongMin","long"],["pomoLongEvery","longEvery"]].forEach(function(pair){
   document.getElementById(pair[0]).addEventListener("change", function(){
     var v = parseInt(this.value, 10);
