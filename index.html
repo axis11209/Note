@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Daftari v19 DRAFT (offline-backup retry + connectivity pill) — workspace draft only, NOT uploaded to GitHub yet -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
@@ -18,7 +19,7 @@
       uploaded as a single HTML file without the assets folder), swap in a
       fully embedded manifest whose icons are data URIs, so Chrome can still
       install the app.
-   2) Register the service worker (root sw.js first, data:application/javascript;base64,LyogRGFmdGFyaSBzZXJ2aWNlIHdvcmtlciDigJQgbWFrZXMgdGhlIGFwcCBpbnN0YWxsYWJsZSBpbiBDaHJvbWUgYW5kIHVzYWJsZSBvZmZsaW5lLgogICBQbGFjZSBhIGNvcHkgb2YgdGhpcyBmaWxlIG5leHQgdG8gaW5kZXguaHRtbCAoc2l0ZSByb290KSBhcyAic3cuanMiIHNvIGl0cwogICBzY29wZSBjb3ZlcnMgdGhlIHdob2xlIGFwcDsgdGhlIGNvcHkgdW5kZXIgYXNzZXRzLyBpcyB0aGUgZmFsbGJhY2suICovCnZhciBDQUNIRSA9ICJkYWZ0YXJpLXYxIjsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgc2VsZi5za2lwV2FpdGluZygpOwogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsKICAgICAgcmV0dXJuIGMuYWRkQWxsKFsiLi8iXSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIC8qIFBhZ2VzOiBuZXR3b3JrIGZpcnN0IHNvIHVwZGF0ZXMgYXJyaXZlLCBjYWNoZSBmYWxsYmFjayB3aGVuIG9mZmxpbmUuICovCiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgICAgIHJldHVybiBoaXQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLyogU3RhdGljIGZpbGVzIChpY29ucywgbWFuaWZlc3QpOiBjYWNoZSBmaXJzdCwgcmVmcmVzaCBpbiBiYWNrZ3JvdW5kLiAqLwogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgdmFyIG5ldCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldDsKICAgIH0pCiAgKTsKfSk7Cg== fallback).
+   2) Register the service worker (root sw.js first, data:application/javascript;base64,LyogRGFmdGFyaSBzZXJ2aWNlIHdvcmtlciDigJQgbWFrZXMgdGhlIGFwcCBpbnN0YWxsYWJsZSBpbiBDaHJvbWUgYW5kIHVzYWJsZSBvZmZsaW5lLgogICBQbGFjZSBhIGNvcHkgb2YgdGhpcyBmaWxlIG5leHQgdG8gaW5kZXguaHRtbCAoc2l0ZSByb290KSBhcyAic3cuanMiIHNvIGl0cwogICBzY29wZSBjb3ZlcnMgdGhlIHdob2xlIGFwcDsgdGhlIGNvcHkgdW5kZXIgYXNzZXRzLyBpcyB0aGUgZmFsbGJhY2suICovCnZhciBDQUNIRSA9ICJkYWZ0YXJpLXYxOSI7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZSkgewogIHNlbGYuc2tpcFdhaXRpbmcoKTsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBjLmFkZEFsbChbIi4vIl0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgIH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciByZXEgPSBlLnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwocmVxLnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlczogbmV0d29yayBmaXJzdCBzbyB1cGRhdGVzIGFycml2ZSwgY2FjaGUgZmFsbGJhY2sgd2hlbiBvZmZsaW5lLiAqLwogICAgZS5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICByZXR1cm4gaGl0IHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8qIFN0YXRpYyBmaWxlcyAoaWNvbnMsIG1hbmlmZXN0KTogY2FjaGUgZmlyc3QsIHJlZnJlc2ggaW4gYmFja2dyb3VuZC4gKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXQgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwo= fallback).
    3) Capture beforeinstallprompt for the in-app "تثبيت التطبيق" button. */
 (function(){
   var pageUrl = document.baseURI.split("#")[0];
@@ -80,7 +81,7 @@
   if("serviceWorker" in navigator){
     window.addEventListener("load", function(){
       navigator.serviceWorker.register("sw.js").catch(function(){
-        navigator.serviceWorker.register("data:application/javascript;base64,LyogRGFmdGFyaSBzZXJ2aWNlIHdvcmtlciDigJQgbWFrZXMgdGhlIGFwcCBpbnN0YWxsYWJsZSBpbiBDaHJvbWUgYW5kIHVzYWJsZSBvZmZsaW5lLgogICBQbGFjZSBhIGNvcHkgb2YgdGhpcyBmaWxlIG5leHQgdG8gaW5kZXguaHRtbCAoc2l0ZSByb290KSBhcyAic3cuanMiIHNvIGl0cwogICBzY29wZSBjb3ZlcnMgdGhlIHdob2xlIGFwcDsgdGhlIGNvcHkgdW5kZXIgYXNzZXRzLyBpcyB0aGUgZmFsbGJhY2suICovCnZhciBDQUNIRSA9ICJkYWZ0YXJpLXYxIjsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgc2VsZi5za2lwV2FpdGluZygpOwogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsKICAgICAgcmV0dXJuIGMuYWRkQWxsKFsiLi8iXSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIC8qIFBhZ2VzOiBuZXR3b3JrIGZpcnN0IHNvIHVwZGF0ZXMgYXJyaXZlLCBjYWNoZSBmYWxsYmFjayB3aGVuIG9mZmxpbmUuICovCiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgICAgIHJldHVybiBoaXQgfHwgY2FjaGVzLm1hdGNoKCIuLyIpOwogICAgICAgIH0pOwogICAgICB9KQogICAgKTsKICAgIHJldHVybjsKICB9CiAgLyogU3RhdGljIGZpbGVzIChpY29ucywgbWFuaWZlc3QpOiBjYWNoZSBmaXJzdCwgcmVmcmVzaCBpbiBiYWNrZ3JvdW5kLiAqLwogIGUucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgdmFyIG5ldCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldDsKICAgIH0pCiAgKTsKfSk7Cg==").catch(function(){});
+        navigator.serviceWorker.register("data:application/javascript;base64,LyogRGFmdGFyaSBzZXJ2aWNlIHdvcmtlciDigJQgbWFrZXMgdGhlIGFwcCBpbnN0YWxsYWJsZSBpbiBDaHJvbWUgYW5kIHVzYWJsZSBvZmZsaW5lLgogICBQbGFjZSBhIGNvcHkgb2YgdGhpcyBmaWxlIG5leHQgdG8gaW5kZXguaHRtbCAoc2l0ZSByb290KSBhcyAic3cuanMiIHNvIGl0cwogICBzY29wZSBjb3ZlcnMgdGhlIHdob2xlIGFwcDsgdGhlIGNvcHkgdW5kZXIgYXNzZXRzLyBpcyB0aGUgZmFsbGJhY2suICovCnZhciBDQUNIRSA9ICJkYWZ0YXJpLXYxOSI7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZSkgewogIHNlbGYuc2tpcFdhaXRpbmcoKTsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBjLmFkZEFsbChbIi4vIl0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgIH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIHZhciByZXEgPSBlLnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwocmVxLnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiBQYWdlczogbmV0d29yayBmaXJzdCBzbyB1cGRhdGVzIGFycml2ZSwgY2FjaGUgZmFsbGJhY2sgd2hlbiBvZmZsaW5lLiAqLwogICAgZS5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICByZXR1cm4gaGl0IHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQogIC8qIFN0YXRpYyBmaWxlcyAoaWNvbnMsIG1hbmlmZXN0KTogY2FjaGUgZmlyc3QsIHJlZnJlc2ggaW4gYmFja2dyb3VuZC4gKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXQgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwo=").catch(function(){});
       });
     });
   }
@@ -198,6 +199,16 @@ header.top{
   position:absolute; top:-5px; inset-inline-start:-5px; width:14px; height:14px;
   border-radius:50%; background:var(--yellow-dark); border:2.5px solid var(--bg);
 }
+/* v19: connectivity pill in the header — متصل (green) / أوفلاين (amber) */
+.net-pill{
+  flex:none; display:inline-flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:800; line-height:1;
+  padding:7px 10px; border-radius:999px; border:1.5px solid var(--line);
+  background:var(--surface); color:var(--ink2); white-space:nowrap;
+}
+.net-pill::before{content:""; width:8px; height:8px; border-radius:50%; background:#188038;}
+.net-pill.off{color:#8a5a00; border-color:#e8c15a; background:#fff8e1;}
+.net-pill.off::before{background:#f7b731;}
 .badge-dot{
   position:absolute; top:-6px; inset-inline-start:-6px; min-width:22px; height:22px; padding:0 5px;
   border-radius:999px; background:var(--danger); color:#fff; font-size:12px; font-weight:700;
@@ -862,6 +873,7 @@ body.app-locked .bottom-nav,body.focus-on .bottom-nav{display:none !important}
       </div>
       <h1>دفتري<small data-i18n="logoSub">مجلدات وملاحظات — زي ملفات ويندوز</small></h1>
     </div>
+    <span class="net-pill" id="netPill" title="حالة الاتصال بالإنترنت">متصل</span>
     <button class="icon-btn" id="exportBtn" title="تصدير نسخة احتياطية" aria-label="تصدير نسخة احتياطية">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
     </button>
@@ -2463,6 +2475,7 @@ function storageBytes(){
 }
 function fmtKB(bytes){ return bytes >= 1048576 ? (Math.round(bytes / 104857.6) / 10) + " م.ب" : Math.max(1, Math.round(bytes / 1024)) + " ك.ب"; }
 function updateDriveUI(){
+  if(typeof updateNetPill === "function") updateNetPill();
   var btnDot = document.getElementById("driveBtnDot");
   if(btnDot) btnDot.classList.toggle("hidden", !(state.settings.driveAuto && state.settings.drivePending));
   var hDot = document.getElementById("heroDriveDot");
@@ -2491,7 +2504,8 @@ function updateDriveUI(){
     txt.textContent = last ? ("النسخ التلقائي مقفول · آخر نسخة ناجحة في Drive: " + fmtDate(last)) : "النسخ التلقائي مقفول — فعّله عشان نسختك تترفع على Drive مع كل تعديل";
   } else if(state.settings.drivePending){
     dot.className = "drive-dot pending";
-    if(gConnected()) txt.textContent = last ? ("فيه تعديلات جديدة — هتترفع تلقائياً على Drive خلال ثواني · آخر نسخة ناجحة: " + fmtDate(last)) : "فيه تعديلات جديدة — هتترفع تلقائياً على Drive خلال ثواني";
+    if(!navigator.onLine) txt.textContent = last ? ("أوفلاين — التعديلات محفوظة على جهازك وهتترفع لوحدها أول ما النت يرجع · آخر نسخة ناجحة: " + fmtDate(last)) : "أوفلاين — التعديلات محفوظة على جهازك وهتترفع لوحدها أول ما النت يرجع";
+    else if(gConnected()) txt.textContent = last ? ("فيه تعديلات جديدة — هتترفع تلقائياً على Drive خلال ثواني · آخر نسخة ناجحة: " + fmtDate(last)) : "فيه تعديلات جديدة — هتترفع تلقائياً على Drive خلال ثواني";
     else if(gHasClientId()) txt.textContent = last ? ("فيه تعديلات جديدة لسه مترفعتش — سجّل دخول Google عشان تترفع · آخر نسخة ناجحة: " + fmtDate(last)) : "فيه تعديلات جديدة — سجّل دخول Google عشان تبدأ النسخ التلقائي";
     else txt.textContent = last ? ("فيه تعديلات جديدة لسه متحفظتش في Drive · آخر نسخة ناجحة: " + fmtDate(last)) : "النسخة جاهزة ومستنية أول حفظ في Drive";
   } else {
@@ -2878,6 +2892,33 @@ function gScheduleSync(){
     else if(state.settings.gEmail && !gSilentTried){ gSilentTried = true; gSignIn(false).catch(function(){}); }
   }, 8000);
 }
+
+/* ================= v19: online/offline =================
+   Bug fixed: gSilentTried is consumed once at boot (gBoot) and gScheduleSync
+   only tries a silent sign-in once, so an edit made offline used to fail its
+   Drive upload silently and never retry. Now, when the network comes back
+   (or the tab becomes visible again), we reset the one-shot flag and
+   re-schedule the auto upload, so the pending backup uploads by itself. */
+function updateNetPill(){
+  var pill = document.getElementById("netPill");
+  if(!pill) return;
+  var online = navigator.onLine;
+  pill.classList.toggle("off", !online);
+  pill.textContent = online ? "متصل" : "أوفلاين";
+}
+function v19OnBackOnline(){
+  updateNetPill();
+  updateDriveUI();
+  if(state.settings.driveAuto && state.settings.drivePending){
+    gSilentTried = false; /* allow the silent sign-in attempt again */
+    gScheduleSync();
+  }
+}
+window.addEventListener("online", v19OnBackOnline);
+window.addEventListener("offline", function(){ updateNetPill(); updateDriveUI(); });
+document.addEventListener("visibilitychange", function(){
+  if(!document.hidden && navigator.onLine) v19OnBackOnline();
+});
 function gListRevisions(){
   if(!gConnected() || !state.settings.gFileId) return Promise.resolve();
   return gApiJson("https://www.googleapis.com/drive/v3/files/" + state.settings.gFileId + "/revisions?fields=revisions(id,modifiedTime,size)&pageSize=20").then(function(r){
@@ -7657,6 +7698,7 @@ if(storageBytes() > 4400000){
   setTimeout(function(){ toast("مساحة تخزين المتصفح قربت تخلص — افتح مركز النسخ الاحتياطي من الإعدادات وصدّر نسخة وامسح صور أو تسجيلات قديمة"); }, 3000);
 }
 updateDriveUI();
+updateNetPill();
 gBoot();
 showScreen("main");
 initAppLock();
