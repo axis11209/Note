@@ -1,4 +1,4 @@
-const CACHE = 'daftari-v17';
+const CACHE = 'daftari-v19';
 const CORE = [
   './',
   './index.html',
